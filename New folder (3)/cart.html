@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .item { display: flex; gap: 20px; margin-bottom: 20px; }
+    img { width: 100px; height: 100px; object-fit: contain; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+        <div class="navbarone">
+            <div class="imgdv">
+                <img src="images/download (2).png" alt="Logo">
+            </div>
+
+            <!-- Desktop Navigation Items -->
+            <div class="items">
+                <a href="#" class="sal">MEN</a>
+                <a href="#" class="sal">WOMEN</a>
+                <a href="#" class="sal">KIDS</a>
+                <a href="#" class="sal">BEAUTY</a>
+                <a href="#" class="sal">NEW ARRIVAL</a>
+               <a href="#" class="sal">OTHERS</a>
+                <a href="#" class="salo">SALE</a>
+            </div>
+
+            <!-- Search Box (Desktop) -->
+            <div class="search">
+                <div class="search-box">
+                    <input type="text" placeholder="Search for items, brands and inspiration">
+                    <button>
+                        <span class="search-icon"><img src="images/search.png" alt="Search"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Icons -->
+            <div class="logos">
+                <a href=""><img class="imgsize" src="images/d7.png" alt="Icon 1"></a>
+                <a href=""> <img class="imgsize" src="images/d8.png" alt="Icon 2"> </a>
+                <a href=""> <img class="imgsize" src="images/d4.png" alt="Icon 3"> </a>
+                <a href=""> <img class="imgsize" src="images/d5.png" alt="Icon 4"> </a>
+                <a href="cart.html" class="cart-link">
+                  <span class="cart-icon-wrapper">
+                    <img class="imgsize" src="images/d6.png" alt="Cart">
+                    <span id="cartBadge" class="cart-badge" style="display:none">0</span>
+                  </span>
+                </a>
+            </div>
+
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Mobile Search Box -->
+        <div class="mobile-search">
+            <div class="search-box">
+                <input type="text" placeholder="Search for items, brands and inspiration">
+                <button>
+                    <span class="search-icon"><img src="images/search.png" alt="Search"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" id="mobileOverlay"></div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#" class="sal">MEN</a>
+            <a href="#" class="sal">WOMEN</a>
+            <a href="#" class="sal">KIDS</a>
+            <a href="#" class="sal">BEAUTY</a>
+            <a href="#" class="sal">OTHERS</a>
+            <a href="#" class="sal">NEW ARRIVAL</a>
+            <a href="#" class="salo">SALE</a>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+
+<!-- Cart summary: total amount and Done button -->
+<div id="cartSummary" style="margin-top:20px; display:flex; align-items:center; gap:16px;">
+  <div id="cartTotal" style="font-weight:600">Total: $0.00</div>
+  <button id="doneBtn" style="padding:8px 14px; background:#28a745; color:white; border:none; border-radius:4px; cursor:pointer;">Done</button>
+</div>
+
+<script>
+// Cart page renderer with quantity controls and remove
+function getCart(){
+  try{ return JSON.parse(localStorage.getItem('cart')||'[]') || []; } catch(e){ return []; }
+}
+
+function saveCart(cart){
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge(){
+  try{
+    var cart = getCart();
+    var total = cart.reduce(function(acc,i){ return acc + (i.qty||1); }, 0);
+    var el = document.getElementById('cartBadge');
+    if(!el) return;
+    if(total>0){ el.textContent = total; el.style.display = 'inline-block'; }
+    else { el.style.display = 'none'; }
+  }catch(e){ console.error(e); }
+}
+
+function renderCart(){
+  var cart = getCart();
+  var container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  if(!cart.length){ container.innerHTML = '<p>Your cart is empty.</p>'; updateCartBadge(); return; }
+
+  var totalAmt = 0;
+  cart.forEach(function(item, idx){
+    var div = document.createElement('div');
+    div.className = 'item';
+    div.setAttribute('data-idx', idx);
+
+    var qty = item.qty || 1;
+    var price = Number(item.price) || 0;
+    var subtotal = price * qty;
+    totalAmt += subtotal;
+
+    div.innerHTML = '\n      <img src="'+(item.image||'')+'">\n      <div>\n        <h4>'+item.title+'</h4>\n        <p>Price: $'+price.toFixed(2)+'</p>\n        <p>Subtotal: $'+subtotal.toFixed(2)+'</p>\n        <div style="margin-top:8px">\n          <button class="qty-btn dec" data-idx="'+idx+'">-</button>\n          <span class="qty" data-idx="'+idx+'">'+qty+'</span>\n          <button class="qty-btn inc" data-idx="'+idx+'">+</button>\n          <button class="remove-item" data-idx="'+idx+'" style="margin-left:12px;color:#c00">Remove</button>\n        </div>\n      </div>';
+
+    container.appendChild(div);
+  });
+
+  // Update total display
+  var totalEl = document.getElementById('cartTotal');
+  if(totalEl) totalEl.textContent = 'Total: $' + (totalAmt).toFixed(2);
+
+  updateCartBadge();
+}
+
+// Event delegation for qty +/- and remove
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(t.classList.contains('inc') || t.classList.contains('dec')){
+    var idx = parseInt(t.getAttribute('data-idx'),10);
+    var cart = getCart();
+    if(!cart[idx]) return;
+    if(t.classList.contains('inc')) cart[idx].qty = (cart[idx].qty||1) + 1;
+    else { cart[idx].qty = (cart[idx].qty||1) - 1; if(cart[idx].qty < 1) cart[idx].qty = 1; }
+    saveCart(cart);
+    // update qty display
+    var qSpan = document.querySelector('.qty[data-idx="'+idx+'"]'); if(qSpan) qSpan.textContent = cart[idx].qty;
+  }
+
+  if(t.classList.contains('remove-item')){
+    var idx = parseInt(t.getAttribute('data-idx'),10);
+    var cart = getCart();
+    if(!cart[idx]) return;
+    cart.splice(idx,1);
+    saveCart(cart);
+    renderCart();
+  }
+});
+
+// initialize
+document.addEventListener('DOMContentLoaded', function(){ renderCart(); });
+
+// Done button handler: thank the user and clear cart
+document.addEventListener('click', function(e){
+  if(e.target && e.target.id === 'doneBtn'){
+    // Simple thank-you alert and clear cart
+    alert('Thanks for shopping!');
+    localStorage.removeItem('cart');
+    renderCart();
+  }
+});
+</script>
+
+</body>
+</html>

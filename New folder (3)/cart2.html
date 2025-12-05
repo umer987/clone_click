@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f9f9f9;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .cart-items {
+      text-align: center;
+      font-size: 18px;
+      color: #555;
+      margin: 30px 0;
+    }
+
+    .empty-cart {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ff6a3d;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #ff6a3d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e65a2c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cart-container">
+  <h2>Your Shopping Cart</h2>
+  <div class="cart-items">
+    <p class="empty-cart">0 Items in your cart</p>
+  </div>
+  <div style="text-align:center;">
+    <a href="products.html" class="btn">Continue Shopping</a>
+  </div>
+</div>
+
+</body>
+</html>
